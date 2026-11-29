@@ -294,3 +294,36 @@ Create a personal notification:
 ```
 
 Create a broadcast notification by omitting `recipient`.
+
+## Auth API
+
+- `POST /api/auth/register` - register a student account
+- `POST /api/auth/login` - authenticate and receive a JWT
+- `GET /api/auth/me` - get the authenticated user's id and role
+- `POST /api/users/login` - compatibility login endpoint
+
+Register:
+
+```json
+{
+  "name": "Ahmed Ali",
+  "email": "ahmed@example.com",
+  "password": "password123"
+}
+```
+
+Public registration always creates a `student` account. Send authenticated requests with:
+
+```http
+Authorization: Bearer <token>
+```
+
+## Certificate API
+
+- `POST /api/certificates/issue/:courseId` - issue or retrieve a student's course certificate
+- `GET /api/certificates/me` - list the authenticated student's certificates
+- `GET /api/certificates/:id` - get a certificate
+- `GET /api/certificates/:id/download` - download a PDF certificate
+- `GET /api/certificates/verify/:code` - publicly verify a certificate
+
+Certificate issuance requires an active enrollment and 100% completion of all active course lessons.

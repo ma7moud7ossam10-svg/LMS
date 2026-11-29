@@ -17,6 +17,8 @@ const attemptsRoutes = require("./routes/attemptsRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const authRoutes = require("./routes/authRoutes");
+const certificateRoutes = require("./routes/certificateRoutes");
 // express use 
 const app = express();
 app.use("/api/payments/webhook", stripeWebhook);
@@ -44,6 +46,8 @@ app.use("/api/attempts", attemptsRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/certificates", certificateRoutes);
 
 // Route don't exit 
 app.use ((req, res , next )=>{

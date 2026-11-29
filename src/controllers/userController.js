@@ -1,5 +1,4 @@
 const mongoose = require("mongoose");
-const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
 function sendError(next, status, message) {
@@ -90,29 +89,3 @@ exports.deleteUser = async (req, res, next) => {
     }
 };
 
-exports.login = async (req, res, next) => {
-    try {
-        const { email, password } = req.body;
-        if (!email || !password) {
-            return sendError(next, 400, "Email and password are required");
-        }
-
-        const user = await User.findOne({ email: email.toLowerCase().trim() }).select("+password");
-        if (!user || !user.isActive || !user.comparePassword(password)) {
-            return sendError(next, 401, "Invalid email or password");
-        }
-
-        if (!process.env.JWT_SECRET) {
-            return sendError(next, 500, "Authentication is not configured");
-        }
-
-        const token = jwt.sign(
-            { role: user.role },
-            process.env.JWT_SECRET,
-            { subject: user._id.toString(), expiresIn: "1d" }
-        );
-        res.json({ message: "Login successful", token, data: user });
-    } catch (error) {
-        next(error);
-    }
-};

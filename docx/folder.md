@@ -32,7 +32,7 @@ lms-platform/
 │   │   ├── rateLimit.js
 │   │   └── errorHandler.js
 │   ├── modules/
-│   │   ├── auth/
+│   │   ├── auth/ done
 │   │   │   ├── auth.routes.js
 │   │   │   ├── auth.controller.js
 │   │   │   ├── auth.service.js
@@ -50,7 +50,7 @@ lms-platform/
 │   │   │   ├── attempts.controller.js
 │   │   │   ├── attempts.service.js
 │   │   │   └── grading.js         # دالة gradeAnswers
-│   │   ├── certificates/
+│   │   ├── certificates/ done
 │   │   │   ├── certificates.routes.js
 │   │   │   ├── certificates.controller.js
 │   │   │   ├── certificates.service.js
@@ -78,7 +78,7 @@ lms-platform/
 │       ├── pagination.js
 │       ├── tokens.js              # إنشاء JWT
 │       └── codes.js               # كود الشهادة الفريد
-└── tests/
+└── tests
     ├── setup.js                   # قاعدة بيانات الاختبار
     ├── unit/
     │   ├── grading.test.js
