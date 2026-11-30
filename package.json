@@ -21,7 +21,7 @@
     "fontkit": "^1.9.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.2",
-    "pdfkit": "^0.21.0",
+    "pdfkit": "^0.13.0",
     "stripe": "^23.2.0"
   }
 }
